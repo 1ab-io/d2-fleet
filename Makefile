@@ -105,6 +105,10 @@ push: ## Push the Kubernetes manifests to Github Container Registry.
 
 ##@ Flux
 
+bootstrap-lab: ## Deploy Flux Operator on the lab Kubernetes cluster.
+	@test $${GITHUB_TOKEN?Environment variable not set}
+	CLUSTER_NAME="$(CLUSTER_NAME)" ENVIRONMENT=lab IPV4_ADDRESS=$(IPV4_ADDRESS) ./scripts/bootstrap.sh
+
 bootstrap-dev: ## Deploy Flux Operator on the staging Kubernetes cluster.
 	# @test $${GITHUB_TOKEN?Environment variable not set}
 	CLUSTER_NAME="$(CLUSTER_NAME)" ENVIRONMENT=dev ./scripts/bootstrap.sh
